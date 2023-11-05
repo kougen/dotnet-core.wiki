@@ -28,7 +28,7 @@ Registering and using it:
 
 ```cs
 var collection = new ServiceCollection();  
-collection.AddSingleto<IExampleService, ExampleService>()
+collection.AddSingleton<IExampleService, ExampleService>()
 var provider = collection.BuildServiceProvider();
 var exService = provider.Resolve<IExampleService>();
 ```
