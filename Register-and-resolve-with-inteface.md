@@ -30,7 +30,7 @@ Registering and using it:
 var collection = new ServiceCollection();  
 collection.AddSingleton<IExampleService, ExampleService>()
 var provider = collection.BuildServiceProvider();
-var exService = provider.Resolve<IExampleService>();
+var exService = provider.GetRequiredService<IExampleService>();
 ```
 
 ### Real life example
