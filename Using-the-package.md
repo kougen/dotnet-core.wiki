@@ -3,6 +3,46 @@ There are two main ways to use the package.
 - Passing the `IServiceProvider` through the constructor.
 
 ## Registering your own classes
+
+The advantage of using a Container is that let's say you have a class of which constructor takes 3 parameters:
+
+```cs
+
+internal class ExampleService
+{
+   public ExampleService(ServiceA servicA, SmallService smallService, BigService bigService)
+   {
+      // Do the assignments
+   }
+}
+
+```
+
+Now if you register all of your services in the collection and register the `ExampleService` as well, then you can just call.
+
+```cs
+var exService = provider.Resolve<ExampleService>();
+```
+
+And everything will be injected for you. For example the [`Reader`](https://github.com/joshika39/cs-tools/blob/9a09d0442ba76e75eda543a26aab81d5ded3e7ec/_src/Implementation/IO/Reader.cs#L17-L22) from this package:
+
+```cs
+public Reader(ILogger logger, IWriter writer, IDataParser dataParser)
+{
+    _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+    _writer = writer ?? throw new ArgumentNullException(nameof(writer));
+    _dataParser = dataParser ?? throw new ArgumentNullException(nameof(dataParser));
+}
+```
+The there parameter is registered in the [module of the project](https://github.com/joshika39/cs-tools/blob/9a09d0442ba76e75eda543a26aab81d5ded3e7ec/_src/Implementation/Module/CoreModule.cs#L25-L31):
+
+```cs
+collection.AddScoped<ILogger, Logger.Logger>(_ => new Logger.Logger(Guid.NewGuid()));
+collection.AddScoped<IWriter, Writer>();
+collection.AddScoped<IReader, Reader>();
+collection.AddScoped<IDataParser, DefaultDataParser>()
+```
+
 ### Registering in a separate class
 You can create a "Module" for your project by creating a new class and implementing the `IModule` from the `joshika39.Core`.
 
@@ -11,14 +51,14 @@ Let's say you have a `PdfService` and a `MyLogger` class that you want to regist
 ```cs
 internal class MyModule : IModule 
 {
-    public void LoadModules(IServiceCollection collection)
-    {
-        // Do your class registrations
-	
-        // Read about lifecycles here: https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection-guidelines
-        collection.AddSingleton<PdfService>();
-        collection.AddScoped<MyLogger>();		
-    }
+	public void LoadModules(IServiceCollection collection)
+	{
+		// Do your class registrations
+		
+		// Read about lifecycles here: https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection-guidelines
+		collection.AddSingleton<PdfService>();
+		collection.AddScoped<MyLogger>();		
+	}
 }
 ```
 
@@ -45,5 +85,6 @@ collection.AddScoped<MyLogger>();
 var provider = collection.BuildServiceProvider();
 ```
 
+## `IServiceProvider` in the constructor
 ## References
 - [Dependency injection guidelines - .NET | Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection-guidelines)
