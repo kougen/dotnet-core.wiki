@@ -9,4 +9,4 @@
 - [IRepository](https://github.com/joshika39/cs-tools/wiki/IRepository)
 
 **Extras**
-[Register and resolve with inteface](https://github.com/joshika39/cs-tools/wiki/Register-and-resolve-with-inteface)
+- [Register and resolve with inteface](https://github.com/joshika39/cs-tools/wiki/Register-and-resolve-with-inteface)
