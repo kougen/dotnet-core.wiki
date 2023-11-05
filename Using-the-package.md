@@ -51,14 +51,14 @@ Let's say you have a `PdfService` and a `MyLogger` class that you want to regist
 ```cs
 internal class MyModule : IModule 
 {
-	public void LoadModules(IServiceCollection collection)
-	{
-		// Do your class registrations
+    public void LoadModules(IServiceCollection collection)
+    {
+        // Do your class registrations
 		
-		// Read about lifecycles here: https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection-guidelines
-		collection.AddSingleton<PdfService>();
-		collection.AddScoped<MyLogger>();		
-	}
+        // Read about lifecycles here: https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection-guidelines
+        collection.AddSingleton<PdfService>();
+        collection.AddScoped<MyLogger>();		
+    }
 }
 ```
 
