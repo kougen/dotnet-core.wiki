@@ -7,7 +7,6 @@ There are two main ways to use the package.
 The advantage of using a Container is that let's say you have a class of which constructor takes 3 parameters:
 
 ```cs
-
 internal class ExampleService
 {
    public ExampleService(ServiceA servicA, SmallService smallService, BigService bigService)
@@ -15,13 +14,17 @@ internal class ExampleService
       // Do the assignments
    }
 }
-
 ```
+
+> **NOTE**: It is recommended to use [interfaces](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/interface) and then [register and resolve](https://github.com/joshika39/cs-tools/wiki/Register-and-resolve-with-inteface) them with the interface
 
 Now if you register all of your services in the collection and register the `ExampleService` as well, then you can just call.
 
 ```cs
-var exService = provider.Resolve<ExampleService>();
+var collection = new ServiceCollection();  
+// The registrations shoud go here 
+var provider = collection.BuildServiceProvider();
+var exService = provider.GetRequiredService<ExampleService>();
 ```
 
 And everything will be injected for you. For example the [`Reader`](https://github.com/joshika39/cs-tools/blob/9a09d0442ba76e75eda543a26aab81d5ded3e7ec/_src/Implementation/IO/Reader.cs#L17-L22) from this package:
@@ -34,7 +37,7 @@ public Reader(ILogger logger, IWriter writer, IDataParser dataParser)
     _dataParser = dataParser ?? throw new ArgumentNullException(nameof(dataParser));
 }
 ```
-The there parameter is registered in the [module of the project](https://github.com/joshika39/cs-tools/blob/9a09d0442ba76e75eda543a26aab81d5ded3e7ec/_src/Implementation/Module/CoreModule.cs#L25-L31):
+The there parameters are registered in the [module of the project](https://github.com/joshika39/cs-tools/blob/9a09d0442ba76e75eda543a26aab81d5ded3e7ec/_src/Implementation/Module/CoreModule.cs#L25-L31):
 
 ```cs
 collection.AddScoped<ILogger, Logger.Logger>(_ => new Logger.Logger(Guid.NewGuid()));
@@ -86,5 +89,24 @@ var provider = collection.BuildServiceProvider();
 ```
 
 ## `IServiceProvider` in the constructor
+Basically you only need to create you class and pass the `IServiceProvider` and then manually resolve the services
+
+```cs
+internal class ExampleService
+{
+   private readonly ServiceA _serviceA;
+   private readonly SmallService _smallService;
+   private readonly BigService _bigService;
+
+   public ExampleService(IServiceProvider serviceProvider)
+   {
+      _serviceA = serviceProvider.GetRequiredService<ServiceA>();
+      _smallService = serviceProvider.GetRequiredService<SmallService>();
+      _bigService = serviceProvider.GetRequiredService<BigService>();
+   }
+}
+```
+
 ## References
 - [Dependency injection guidelines - .NET | Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection-guidelines)
+- [Dependency injection in ASP.NET Core | Microsoft Learn](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-7.0)
