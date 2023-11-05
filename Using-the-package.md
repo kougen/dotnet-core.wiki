@@ -107,6 +107,15 @@ internal class ExampleService
 }
 ```
 
+And this is how to create the object:
+
+```cs
+var collection = new ServiceCollection();  
+new CoreModule().LoadModules(collection, "reader-tests"); 
+var provider = collection.BuildServiceProvider();
+
+var exampleService = new ExampleService(provider);
+```
 ## References
 - [Dependency injection guidelines - .NET | Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection-guidelines)
 - [Dependency injection in ASP.NET Core | Microsoft Learn](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-7.0)
