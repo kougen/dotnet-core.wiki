@@ -1,0 +1,1 @@
+If you want to help to improve the wiki, make an [Wiki Enhancement Issue](https://github.com/joshika39/cs-tools/issues/new?assignees=&labels=documentation%2C+wiki&projects=&template=wiki-enhancement.md&title=Wiki+Enhancement+-+%5BBrief+Description%5D)
